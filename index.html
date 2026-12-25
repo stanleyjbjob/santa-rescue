@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>拯救聖誕老公公</title>
+<meta name="claude:search" content="聖誕節親子偵探解謎遊戲網頁：聖誕老公公被綁架，玩家要去救他。看監視影片找出說謊的貓、解三道圍棋題、打一場貓咪塔防、推理出主謀，最後潛入地牢救人。每破一案揭曉一張禮物卷的位置，家長可在設定裡填寫位置。漫畫風格，紅色與黃色，原創貓咪角色。類似密室逃脫、尋寶遊戲。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--red:#c8102e;--ink:#17131a;--sun:#ffd23f;--pine:#0f6b57;--wall:#bfe6df;--line:3px solid var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.15}h1{font-size:clamp(38px,10vw,52px)}h2{font-size:32px}h3{font-size:19px}
+button,input,select{font:inherit;color:inherit;min-height:46px;border:var(--line);border-radius:10px;background:#fff;padding:6px 14px}
+button{font-weight:900;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(2px)}button:disabled{opacity:.45}
+.go{background:var(--sun);font-size:19px;min-height:56px;width:100%}
+:focus-visible{outline:4px solid #1687ff;outline-offset:2px}input,select{width:100%}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:#fff;border:var(--line);border-radius:14px;padding:16px;margin-top:16px;display:grid;gap:12px}
+.white{color:#fff}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 130px}.msg{font-weight:700;min-height:1.6em}.bad{color:#b00d27}.ok{color:#0b5a48}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style></head><body>
+<style>
+header{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;padding:8px 16px}header b{flex:1}header button{background:transparent;color:#fff;border-color:#fff;border-width:2px}
+.steps{display:flex;gap:6px}.steps i{width:22px;height:12px;border:2px solid #fff;border-radius:4px}.steps i.on{background:var(--sun)}
+</style>
+<header><b>喵喵偵探社</b><span class="steps" id="steps" aria-hidden="true"></span><span id="clock"></span><button id="gear" aria-label="家長設定">設定</button></header>
+<style>
+.line{background:repeating-linear-gradient(var(--wall) 0 34px,#17131a 34px 36px);border-block:var(--line);display:flex;align-items:flex-end;justify-content:center;padding:44px 6px 0;overflow:hidden}
+.line figure{margin:0 -1.2%;flex:0 1 160px;text-align:center}.line svg{display:block;width:100%}.line figcaption{background:var(--ink);color:#fff;font-weight:900;font-size:15px;border:2px solid #fff;margin:0 8%;position:relative;margin-top:-26%;margin-bottom:12px}
+.vid{background:#000;border:var(--line);border-radius:14px;overflow:hidden;color:#fff}.vid svg{display:block;width:100%}.bar{display:flex;gap:10px;align-items:center;padding:8px 12px}.bar input{padding:0;min-height:44px;accent-color:var(--red)}.bar button{background:var(--red);border-color:#fff;min-width:76px}
+.say{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;border-top:2px dashed #b9b4bd;padding-top:10px}.say:first-of-type{border:0;padding:0}.say{display:flex}.say svg{flex:0 0 64px;width:64px;height:75px;display:block}.say p{flex:1 1 0}.hero svg{display:block;width:120px;height:140px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}.pick button{padding:6px}.pick svg{width:62px;display:block;margin:auto}.pick .sel{background:var(--sun)}
+.board{display:grid;grid-template-columns:24px repeat(7,1fr);max-width:430px;width:100%;margin:auto;background:#eab765;border:var(--line);border-radius:10px;padding:4px 10px 10px 2px}
+.board span{display:grid;place-items:center;font-weight:900;font-size:15px}.board button{aspect-ratio:1;min-height:0;border:0;border-radius:0;padding:0;background:linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;display:grid;place-items:center}
+.board i{width:88%;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink)}.B{background:radial-gradient(circle at 35% 30%,#6b6572,#17131a 55%)}.W{background:radial-gradient(circle at 35% 30%,#fff 50%,#d5d2d8)}
+.field{position:relative;height:210px;border:var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(#8fd3e8,#dff4f3 68%,#fff 68%)}.unit{position:absolute;bottom:14px;width:52px;margin-left:-26px}.unit svg{display:block;width:100%}.unit.hit{transform:translateX(6px)}.unit.foe.hit{transform:translateX(-6px)}.hp{height:5px;background:#17131a;border-radius:3px}.hp i{display:block;height:100%;background:#16a06f}.foe .hp i{background:var(--red)}
+.base{position:absolute;bottom:14px;width:58px}.base p{font-size:13px;font-weight:900;text-align:center;line-height:1.3}.units{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.units button{padding:4px;font-size:14px;line-height:1.3;position:relative;overflow:hidden}.units svg{width:44px;display:block;margin:auto}.units u{position:absolute;inset:auto 0 0;height:0;background:#17131a55}
+.tick{background:var(--sun);border:var(--line);border-radius:14px;padding:18px;text-align:center;display:grid;gap:8px;position:relative;overflow:hidden}.tick::before,.tick::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#fff;border:var(--line)}.tick::before{left:-15px}.tick::after{right:-15px}.tick strong{font-size:26px;font-weight:900;line-height:1.3;padding:0 14px;overflow-wrap:anywhere}
+.paper{background:#fffbe8;border:2px solid var(--ink);padding:12px;white-space:pre-line}.dark{position:fixed;inset:0;background:#17131aee;overflow:auto;z-index:9}
+.jail svg{display:block;width:100%;border-block:var(--line)}.chat{display:grid;gap:8px;justify-items:start}.chat p{background:#fff;border:var(--line);border-radius:4px 16px 16px 16px;padding:8px 14px;max-width:88%}.chat small{color:#fff}
+.maze{position:relative;display:grid;width:100%;max-width:440px;margin:auto;border:var(--line);background:#4b4456;overflow:hidden}.maze b{aspect-ratio:1;background:#8d8399;border:1px solid #7a7087}.maze b.w{background:#2b2633;border-color:#2b2633}.maze b.p{background:#a798b8}.act{position:absolute;transition:left .16s,top .16s;display:grid;place-items:center}.act svg{width:100%;height:100%}.beam{background:#ffd23f;opacity:.8}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,56px);gap:6px;justify-content:center}.pad button{padding:0;font-size:22px}
+.hero{width:120px;margin:auto}
+table{border-collapse:collapse;margin:auto}td{border:2px solid var(--ink);width:40px;height:40px;text-align:center;font-weight:900}
+</style>
+<main id="app"></main>
+<div class="dark" id="dlg" hidden><div class="wrap"><div class="card" id="dlgc"></div></div></div>
+<script>
+// 原創貓咪角色與道具（SVG）
+const CATS={
+ mochi:{n:'麻糬',job:'主廚',c:'#fff',d:'#e3e6ea',w:1.18},
+ momo:{n:'墨墨',job:'圍棋高手',c:'#3a3740',d:'#28262d',w:.95},
+ juzi:{n:'橘子',job:'影片創作者',c:'#ff9a3c',d:'#e57a17',w:1.05},
+ grey:{n:'灰灰',job:'雪橇技師',c:'#9aa7b0',d:'#7b8a94',w:1},
+ roll:{n:'花捲',job:'郵差',c:'#fff',d:'#e3e6ea',w:.92}
+};
+const ACC={
+ mochi:'<path d="M30 26q-12-14 6-18 14-12 28 0 18 4 6 18z" fill="#fff" stroke="#17131a" stroke-width="3"/><path d="M31 25h38v7H31z" fill="#d9dde2" stroke="#17131a" stroke-width="3"/>',
+ momo:'<g fill="none" stroke="#ffd23f" stroke-width="3"><circle cx="37" cy="50" r="10"/><circle cx="63" cy="50" r="10"/><path d="M47 50h6"/></g>',
+ juzi:'<path d="M20 46q0-34 30-34t30 34" fill="none" stroke="#17131a" stroke-width="5"/><rect x="13" y="42" width="11" height="19" rx="5" fill="#c8102e" stroke="#17131a" stroke-width="3"/><rect x="76" y="42" width="11" height="19" rx="5" fill="#c8102e" stroke="#17131a" stroke-width="3"/>',
+ grey:'<path d="M24 36q26-9 52 0" fill="none" stroke="#17131a" stroke-width="6"/><g fill="#9be3e0" stroke="#17131a" stroke-width="3"><circle cx="40" cy="30" r="8"/><circle cx="60" cy="30" r="8"/></g>',
+ roll:'<path d="M26 32q24-24 48 0z" fill="#0f6b57" stroke="#17131a" stroke-width="3"/><path d="M22 32h56q-4 7-28 7t-28-7z" fill="#0b4d3f" stroke="#17131a" stroke-width="3"/><circle cx="50" cy="25" r="4" fill="#ffd23f"/>',
+ det:'<path d="M27 34q23-34 46 0z" fill="#b98b55" stroke="#17131a" stroke-width="3"/><path d="M14 36q36-12 72 0-8 7-36 5-28 2-36-5z" fill="#94683a" stroke="#17131a" stroke-width="3"/>'
+};
+function catG(k,o={}){
+ const p=CATS[k]||{c:o.c||'#ffe2a8',d:o.d||'#efc67b',w:1},w=p.w||1,eye=k==='momo'?'#fff':'#17131a';
+ return `<g transform="translate(50 0) scale(${w} 1) translate(-50 0)"><path d="M72 112q26 4 20-22" fill="none" stroke="#17131a" stroke-width="12" stroke-linecap="round"/><path d="M72 112q26 4 20-22" fill="none" stroke="${p.c}" stroke-width="6" stroke-linecap="round"/><path d="M27 126q-4-48 23-48t23 48z" fill="${p.c}" stroke="#17131a" stroke-width="3"/><path d="M60 82q13 10 11 43H60z" fill="${p.d}"/><path d="M38 126v-12M62 126v-12" stroke="#17131a" stroke-width="3" stroke-linecap="round"/>
+ <path d="M20 44L19 13 40 26h20L81 13l-1 31q8 40-30 40T20 44z" fill="${p.c}" stroke="#17131a" stroke-width="3" stroke-linejoin="round"/>${k==='roll'?'<path d="M61 27l19-12-1 29q-14 4-18-17z" fill="#ff9a3c"/><path d="M21 44l-1-28 16 9q0 20-15 19z" fill="#3a3740"/>':''}<path d="M78 54q3 28-28 28 20-4 28-28z" fill="${p.d}"/>
+ <path d="M24 21l9 7-8 6zM76 21l-9 7 8 6z" fill="#ff9fb0"/>
+ ${o.angry?`<path d="M31 45l12 5M69 45l-12 5" stroke="${eye}" stroke-width="4" stroke-linecap="round"/>`:''}<ellipse cx="37" cy="51" rx="4" ry="5.5" fill="${eye}"/><ellipse cx="63" cy="51" rx="4" ry="5.5" fill="${eye}"/><path d="M47 59h6l-3 4z" fill="#ff7f94"/><path d="M50 63q-5 7-10 2M50 63q5 7 10 2" fill="none" stroke="${eye}" stroke-width="2.5" stroke-linecap="round"/><path d="M28 60l-14-2M28 65l-13 4M72 60l14-2M72 65l13 4" stroke="${k==='momo'?'#8b8792':'#17131a'}" stroke-width="2"/></g>${ACC[k]||''}`;
+}
+const cat=(k,o)=>`<svg viewBox="-6 -2 112 130" role="img" aria-label="${(CATS[k]||{n:'偵探貓'}).n}">${catG(k,o)}</svg>`;
+if(typeof module!=='undefined')module.exports={CATS,cat,catG};
+</script><script>
+// 圍棋規則與三道棋題；座標 A–G（欄）、1–7（列，上到下）
+const BOARDS=[
+ {t:'一手提最多',q:'黑先。下一手，一次提掉最多白子。',rows:['...B...','.BBWB..','BWWW...','.BBB.W.','B....BB','WB..BWW','WW...B.'],ans:'E3',
+  h:['有三處白子都只剩一口氣。','數數看每處能提幾顆，不要看到第一個就下。','最大的一塊有 4 顆，它唯一的氣在右邊。']},
+ {t:'雙叫吃',q:'黑先。下一手，同時叫吃兩塊白棋。',rows:['.......','....WW.','.....B.','.BWB...','.W...B.','.B..W..','.......'],ans:'C5',
+  h:['找兩塊「各剩兩口氣」的白棋。','它們有一口共同的氣。','看左邊那兩顆斜斜相鄰的白子，從中間切開。']},
+ {t:'倒撲',q:'黑先。先送白棋吃一顆，再一口氣吃回來！',rows:['.......','.......','...BWW.','..BW.W.','..BW.B.','...BB..','.......'],ans:'E4',
+  h:['中間左側那兩顆白子，正想和右上的白棋連起來。','不能讓白棋連上，就要下在它想連的地方，被吃一顆也沒關係。','下在 E4。白棋提掉後，再下同一個地方。']}
+];
+const XY=s=>['ABCDEFG'.indexOf(s[0]),+s[1]-1],NAME=(x,y)=>'ABCDEFG'[x]+(y+1);
+function grp(g,x,y){const c=g[y][x],s=[[x,y]],seen={[x+','+y]:1},L={};for(let i=0;i<s.length;i++)for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=s[i][0]+dx,b=s[i][1]+dy;if(a<0||b<0||a>6||b>6)continue;if(g[b][a]==='.')L[a+','+b]=1;else if(g[b][a]===c&&!seen[a+','+b]){seen[a+','+b]=1;s.push([a,b])}}return{s,l:Object.keys(L).length}}
+function play(g,x,y,c){if(g[y][x]!=='.')return null;const n=g.map(r=>r.slice());n[y][x]=c;const o=c==='B'?'W':'B';let cap=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy;if(n[b]?.[a]===o){const G=grp(n,a,b);if(!G.l){cap+=G.s.length;G.s.forEach(([p,q])=>n[q][p]='.')}}}return grp(n,x,y).l?{g:n,cap}:null}
+function ataris(g){const seen={};let n=0;g.forEach((r,y)=>r.forEach((c,x)=>{if(c==='W'&&!seen[x+','+y]){const G=grp(g,x,y);G.s.forEach(p=>seen[p]=1);if(G.l===1)n++}}));return n}
+if(typeof module!=='undefined')module.exports={BOARDS,XY,NAME,grp,play,ataris};
+</script><script>
+// 地牢救援：回合制，你走一步，看守也走一步。#牆 S起點 K鑰匙 J牢房
+const L=(a,b)=>{const r=[];const dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]);let[x,y]=a;for(;;){r.push([x,y]);if(x===b[0]&&y===b[1])return r;x+=dx;y+=dy}};
+const MAPS=[
+ {t:'第一層',m:['#########','#S..#..K#','#.#.#.#.#','#.#...#.#','#.###.#.#','#...#...#','###.#.#.#','#K....#J#','#########'],g:[L([5,1],[5,5]),L([2,7],[5,7])]},
+ {t:'第二層',m:['###########','#S...#...K#','#.##.#.##.#','#.#.....#.#','#.#.###.#.#','#...#J#...#','#.#.#.#.#.#','#.#.....#.#','#.##.#.##.#','#K...#...K#','###########'],g:[L([3,3],[7,3]),L([7,7],[3,7]),L([9,2],[9,8])]}
+];
+const at=(M,x,y)=>M.m[y][x];
+const find=(M,c)=>{const r=[];M.m.forEach((s,y)=>[...s].forEach((d,x)=>d===c&&r.push([x,y])));return r};
+function guard(p,t){const n=p.length-1,k=t%(2*n),i=k<n?k:2*n-k,j=k<n?i+1:i-1;const[x,y]=p[i],[a,b]=p[j];return{x,y,sx:a,sy:b}} // sx,sy 是手電筒照到的格子
+function mstart(l){const[x,y]=find(MAPS[l],'S')[0];return{l,x,y,t:0,keys:[],end:0}}
+function mmove(s,dx,dy){const M=MAPS[s.l],x=s.x+dx,y=s.y+dy;if(at(M,x,y)==='#')return s;
+ const K=find(M,'K');if(at(M,x,y)==='J'&&s.keys.length<K.length)return{...s,need:1};
+ const n={...s,x,y,t:s.t+1,keys:s.keys.slice(),need:0,end:0};
+ for(const p of M.g){const a=guard(p,s.t),b=guard(p,n.t);if(b.x===x&&b.y===y||b.sx===x&&b.sy===y||a.x===x&&a.y===y&&b.x===s.x&&b.y===s.y)n.end=-1}
+ if(n.end)return n;const i=K.findIndex(k=>k[0]===x&&k[1]===y);if(i>=0&&!n.keys.includes(i))n.keys.push(i);
+ if(at(M,x,y)==='J')n.end=1;return n}
+if(typeof module!=='undefined')module.exports={MAPS,mstart,mmove,guard,find};
+</script><script>
+// 塔防戰鬥規則（純邏輯，不碰畫面）
+const UNITS={
+ yarn:{n:'毛線喵',cost:50,hp:110,atk:12,range:6,spd:10,int:1,cd:1.5,tip:'便宜快速'},
+ box:{n:'紙箱喵',cost:100,hp:520,atk:4,range:5,spd:8,int:1,cd:3,tip:'很會擋'},
+ fish:{n:'飛魚喵',cost:180,hp:120,atk:46,range:24,spd:8,int:2,cd:4,tip:'遠距離'},
+ snow:{n:'雪人喵',cost:400,hp:950,atk:120,range:9,spd:6,int:2,cd:12,area:1,tip:'範圍攻擊'}
+};
+const FOES={
+ mouse:{n:'老鼠兵',hp:95,atk:13,range:6,spd:9,int:1},
+ hog:{n:'刺蝟兵',hp:380,atk:32,range:7,spd:6,int:1.4},
+ boss:{n:'鼠老大',hp:2600,atk:130,range:11,spd:3.5,int:2.6,area:1}
+};
+function newBattle(help=0){return{t:0,money:150,lv:1,rate:32*(1+help*.25),mine:1000,foe:2000,foeMax:2000,u:[],id:0,cd:{},ball:0,nm:2,nh:16,boss:0,over:0,ev:[]}}
+const cap=b=>300+b.lv*200,upCost=b=>b.lv*120;
+function spawn(b,k){const p=UNITS[k];if(b.over||b.money<p.cost||b.cd[k]>0)return false;b.money-=p.cost;b.cd[k]=p.cd;b.u.push({...p,k,side:1,x:7,max:p.hp,w:0,id:++b.id});return true}
+function upgrade(b){if(b.lv>=5||b.money<upCost(b))return false;b.money-=upCost(b);b.lv++;return true}
+function fireBall(b){if(b.over||b.ball<25)return false;b.ball=0;b.ev.push('ball');for(const e of b.u)if(e.side<0){e.hp-=70;e.x=Math.min(93,e.x+(e.k==='boss'?4:10))}b.u=b.u.filter(x=>x.hp>0);return true}
+function addFoe(b,k){b.u.push({...FOES[k],k,side:-1,x:93,max:FOES[k].hp,w:0,id:++b.id})}
+function step(b,dt){
+ if(b.over)return;b.t+=dt;b.money=Math.min(cap(b),b.money+b.rate*(1+(b.lv-1)*.4)*dt);b.ball=Math.min(25,b.ball+dt);
+ for(const k in b.cd)b.cd[k]-=dt;
+ if((b.nm-=dt)<0){addFoe(b,'mouse');b.nm=Math.max(2.4,4.6-b.t/60)}
+ if((b.nh-=dt)<0){addFoe(b,'hog');b.nh=12}
+ if(!b.boss&&(b.foe<b.foeMax*.65||b.t>100)){b.boss=1;addFoe(b,'boss');b.ev.push('boss');for(const e of b.u)if(e.side>0)e.x=Math.max(7,e.x-14)}
+ for(const a of b.u){
+  const T=b.u.filter(e=>e.side!==a.side&&e.hp>0&&Math.abs(e.x-a.x)<=a.range).sort((p,q)=>Math.abs(p.x-a.x)-Math.abs(q.x-a.x));
+  const base=a.side>0?a.x+a.range>=95:a.x-a.range<=5;a.w-=dt;a.hit=Math.max(0,(a.hit||0)-dt);
+  if(T.length||base){if(a.w<=0){a.w=a.int;a.hit=.25;if(T.length)for(const e of a.area?T:[T[0]])e.hp-=a.atk;else if(a.side>0)b.foe-=a.atk;else b.mine-=a.atk}}
+  else a.x+=a.side*a.spd*dt}
+ b.u=b.u.filter(x=>x.hp>0);
+ if(b.foe<=0){b.foe=0;b.over=1}else if(b.mine<=0){b.mine=0;b.over=-1}
+}
+if(typeof module!=='undefined')module.exports={UNITS,FOES,newBattle,spawn,upgrade,fireBall,step,cap,upCost};
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),KEY='meow-detective-1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LOC=['被電風扇踩在腳底下','好冷，被關在又黑又冷的小房間','與地藏在一起'];
+let S={step:0,start:0,end:0,hints:0,loc:['','',''],name:'Jerry',digital:false,lost:0,go:0};
+let raf=0,shown={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const set=o=>{Object.assign(S,o);save();shown={};draw();scrollTo(0,0)};
+// 紙本證物的內容（沒印時可在畫面上看）
+const PAPER=['【值班備忘】監視器的時間好像不準，還沒修。客廳牆上的掛鐘才是準的。以下各項紀錄都跟掛鐘同時間。',
+'【廚房烤箱】開門要刷貓掌。麻糬：9:15 預熱、9:19 開門、9:23 開門、9:32 開門。',
+'【線上圍棋】落子要刷貓掌。墨墨：9:18、9:20、9:21、9:23、9:24、9:29、9:31、9:33、9:35。',
+'【橘子頻道後台】9:15 本人開播；9:18–9:26 播放預錄影片；9:26–9:40 本人與觀眾聊天；9:40 關播。',
+'【車庫門鎖】只有一扇門。灰灰 9:08 進入，9:36 離開，中間沒有開過。',
+'【郵局收據】花捲 9:21 寄出聖誕卡。郵局離家走路 5 分鐘。\n【大門感應】花捲 9:15 出門、9:28 回家。'];
+const GRID=['雪星禮毛鈴月球','貓夜橇罐冰糖門','帽襪爪薑魚樹燈','線鼠歌鐘頭床盒','花箱罐窗餅雲湯','煙雪棋車椅麋鹿','傘餅星鼠帶碗風'];
+const box=(t,h)=>`<div class="wrap">${t}${h}</div>`;
+const hint=(id,a)=>`<div id="h-${id}">${(shown[id]||0)?a.slice(0,shown[id]).map((x,i)=>`<p>提示 ${i+1}：${x}</p>`).join(''):''}</div>${(shown[id]||0)<a.length?`<button data-hint="${id}">給我提示（${(shown[id]||0)+1}/${a.length}）</button>`:''}`;
+const HINTS={c1a:['找找客廳裡還有沒有別的時鐘。','把影片停在燈剛熄的那一刻，看牆上的掛鐘。','監視器顯示 9:30 停電，但它快了 10 分鐘。'],
+c1b:['停電 9:20 到 9:24。每隻貓那段時間有「本人在場」的證據嗎？','有人直播時，畫面上的不一定是本人。','橘子說一秒都沒離開，但 9:18 到 9:26 播的是預錄影片。'],
+c2:['座標 E3 就是 E 欄第 3 列。','照順序查三個座標，把三個字連起來。','是貓咪最愛的食物，第一個字是「魚」。'],
+mz:['看守走固定路線，先按「等待」觀察一輪。','跟在看守背後走最安全，手電筒只照前面一格。','走岔路躲開，等看守轉身離開再通過。'],
+c3a:['拿出兩張禮物卷，看看偵探碼。','第二張減第一張。','914 − 527 = ?'],
+c3b:['先假設其中一個是主謀，再數有幾句真話。','假設是麻糬，灰灰、花捲、鼠老大說的都對，那就有三句真話，不可能。','只有「花捲」是主謀時，剛好一句真話，就是灰灰那句。']};
+const redraw=(id,fn)=>{fn&&fn();draw()};
+const who=(ks,sel)=>`<div class="pick">${ks.map(k=>`<button data-who="${k}" class="${sel===k?'sel':''}">${k==='rat'?rat(1):cat(k)}${k==='rat'?'鼠老大':CATS[k].n}</button>`).join('')}</div>`;
+const rat=b=>`<svg viewBox="0 0 100 126" aria-hidden="true"><path d="M74 108q30 6 22-30" fill="none" stroke="#e79aa8" stroke-width="6" stroke-linecap="round"/><path d="M24 124q-4-50 26-50t26 50z" fill="#8a7a86" stroke="#17131a" stroke-width="3"/><circle cx="24" cy="34" r="17" fill="#e79aa8" stroke="#17131a" stroke-width="3"/><circle cx="76" cy="34" r="17" fill="#e79aa8" stroke="#17131a" stroke-width="3"/><path d="M20 58q0-32 30-32t30 32-30 28-30-28z" fill="#a08f9c" stroke="#17131a" stroke-width="3"/><path d="M31 44l12 6M69 44l-12 6" stroke="#17131a" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="56" r="4.5"/><circle cx="62" cy="56" r="4.5"/><circle cx="50" cy="66" r="5" fill="#ff7f94"/><path d="M45 73h10v8H45z" fill="#fff" stroke="#17131a" stroke-width="2"/>${b?'<path d="M30 28V6l11 11 9-14 9 14L70 6v22z" fill="#ffd23f" stroke="#17131a" stroke-width="3"/>':''}</svg>`;
+const santaG=o=>`<g stroke="#17131a" stroke-width="3" stroke-linejoin="round"><path d="M22 128q-6-54 38-54t38 54z" fill="#c8102e"/><path d="M52 78h16v50H52z" fill="#fff"/><path d="M20 108h80v11H20z" fill="#17131a"/><path d="M50 104h20v19H50z" fill="#ffd23f"/><circle cx="60" cy="50" r="29" fill="#f6c9a8"/><path d="M31 50q-10 44 29 46 39-2 29-46-8 12-29 10-21 2-29-10z" fill="#fff"/><path d="M29 34Q36 0 68 4q28 4 30 32l-9-6 2 6z" fill="#c8102e"/><path d="M26 30q34-13 68 0v11q-34-11-68 0z" fill="#fff"/><circle cx="99" cy="38" r="8" fill="#fff"/><path d="M60 63q-14-9-20 2 12 7 20 0 8 7 20 0-6-11-20-2z" fill="#fff"/><circle cx="60" cy="57" r="5.5" fill="#ef8f86"/></g><circle cx="49" cy="50" r="3.6"/><circle cx="71" cy="50" r="3.6"/>${o?'<path d="M43 43l9-3M77 43l-9-3" stroke="#17131a" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#17131a" stroke-width="9"><path d="M24 98q36 10 72 0M21 113q39 10 78 0"/></g><g fill="none" stroke="#d9a860" stroke-width="5"><path d="M24 98q36 10 72 0M21 113q39 10 78 0"/></g>':'<path d="M50 73q10 9 20 0" fill="none" stroke="#17131a" stroke-width="3" stroke-linecap="round"/>'}`;
+const santa=o=>`<svg viewBox="8 -2 104 132" role="img" aria-label="聖誕老公公">${santaG(o)}</svg>`;
+const inner=x=>x.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+const jail=()=>`<div class="jail"><svg viewBox="0 0 400 250" role="img" aria-label="聖誕老公公被綁在老鼠的地牢裡"><rect width="400" height="250" fill="#4b4456"/><g fill="#5a5268">${[...Array(18)].map((_,i)=>`<rect x="${(i%6)*72-(i/6|0)%2*30}" y="${(i/6|0)*66+8}" width="62" height="26" rx="4"/>`).join('')}</g><path d="M0 206h400v44H0z" fill="#2b2633"/><path d="M40 0h230v212H40z" fill="#231f2b"/><path d="M182 20h62v50h-62z" fill="#25355e" stroke="#17131a" stroke-width="5"/><circle cx="222" cy="40" r="10" fill="#fff6cf"/><path d="M182 70L60 212h170l14-142z" fill="#fff6cf" opacity=".13"/><g transform="translate(76 36) scale(1.34)">${santaG(1)}</g><g stroke="#17131a" stroke-width="13">${[52,98,144,190,236].map(x=>`<path d="M${x} 0v212"/>`).join('')}<path d="M34 8h242M34 210h242"/></g><g stroke="#a7a1b0" stroke-width="7">${[52,98,144,190,236].map(x=>`<path d="M${x} 0v212"/>`).join('')}<path d="M34 8h242M34 210h242"/></g><path d="M222 104h36v32h-36z" fill="#ffd23f" stroke="#17131a" stroke-width="4"/><path d="M240 114v11" stroke="#17131a" stroke-width="6" stroke-linecap="round"/><g transform="translate(284 92) scale(1.12)">${inner(rat(1))}</g></svg></div>`;
+const hog=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M8 78L4 58l14 4-4-20 15 9 2-21 14 14 9-19 9 19 14-10-1 18 14 0-6 14 12 12z" fill="#6d4c35" stroke="#17131a" stroke-width="3" stroke-linejoin="round"/><path d="M8 96q-10-34 28-32 24 0 30 32z" fill="#f0c99b" stroke="#17131a" stroke-width="3"/><path d="M66 96q22 0 24-18" fill="#6d4c35" stroke="#17131a" stroke-width="3"/><circle cx="26" cy="78" r="4"/><circle cx="9" cy="86" r="6"/></svg>`;
+const uSvg=k=>{const deco={yarn:['#ffe2a8','#efc67b','<circle cx="82" cy="98" r="15" fill="#c8102e" stroke="#17131a" stroke-width="3"/><path d="M70 92q12 0 22 12M74 108q4-14 18-18" stroke="#fff" stroke-width="2" fill="none"/>'],box:['#ffc2cb','#ee9dab','<path d="M10 74h80v50H10z" fill="#c99a5f" stroke="#17131a" stroke-width="3"/><path d="M10 74L0 88M90 74l10 14M42 74h16v18H42z" fill="#e8c891" stroke="#17131a" stroke-width="3"/>'],fish:['#a9dcf2','#7fc2de','<path d="M58 96q18-18 34 0l10-9v22l-10-8q-16 16-34-5z" fill="#ff9a3c" stroke="#17131a" stroke-width="3"/><circle cx="68" cy="94" r="2.5"/>'],snow:['#fff','#d3e6ee','<path d="M22 84q28 14 56 0v11q-28 12-56 0z" fill="#c8102e" stroke="#17131a" stroke-width="3"/><path d="M64 92l12 2 2 26H66z" fill="#c8102e" stroke="#17131a" stroke-width="3"/><path d="M30 24h40M36 24V4h28v20z" fill="#17131a" stroke="#17131a" stroke-width="5"/>']}[k];return`<svg viewBox="-6 -2 116 130" aria-hidden="true">${catG('',{c:deco[0],d:deco[1]})}${deco[2]}</svg>`};
+const paperBtn=()=>S.digital?`<button data-paper>打開證物檔案</button>`:'';
+const PASS=['橘子愛開箱','黑貓藏棋盒','老公公自由了'];
+const reveal=(i,story,face)=>box(`<h2 class="white">${i<2?`第${'一二'[i]}案，破案！`:'救援成功！'}</h2>`,`<div class="card"><div class="hero">${face==='santa'?santa():cat(face)}</div>${story}<div class="tick"><span>${S.loc[i]?`禮物卷${'一二三'[i]}的藏身線索`:`禮物卷${'一二三'[i]}的暗號`}</span><strong>${S.loc[i]?esc(S.loc[i]):`「${PASS[i]}」`}</strong>${S.loc[i]?'':`<span>${i<2?'把這句暗號傳給聖誕老公公，他會趁看守不注意，偷偷告訴你位置':'把這句暗號傳給聖誕老公公，他自由了，會馬上回你'}</span>`}</div>${i<2?`<label for="vc">找到後，輸入卷上的偵探碼，開始下一案</label><input id="vc" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="三位數"><button class="go" data-vc="${i}">開啟第${'二三'[i]}案</button><p class="msg bad" id="m"></p>`:''}</div>`);
+
+// ---------- 監視影片 ----------
+let vt=0,vplay=false; // vt: 監視器 9:10 起的分鐘數 0–40
+const WALK=[['juzi',1,4,1],['grey',5,8,1],['mochi',8,11,-1],['momo',10,13,1],['roll',12.5,14.8,-1],['roll',36,39,1]];
+const hm=m=>`9:${String(Math.floor(m)).padStart(2,'0')}`;
+function scene(){const t=vt,cam=10+t,real=t,dark=t>=20&&t<24,gone=t>=24;
+ const ma=real*6,ha=270+real*.5;
+ const w=WALK.filter(a=>t>=a[1]&&t<=a[2]).map(a=>{const p=(t-a[1])/(a[2]-a[1]),x=a[3]>0?-70+p*470:400-p*470;return`<g transform="translate(${x} ${122+Math.sin(t*14)*3}) scale(.72)">${catG(a[0])}</g>`}).join('');
+ const sx=t<17?430-(t-14)*52:274;return`<rect width="400" height="225" fill="#c96b52"/><path d="M0 0h400v18H0z" fill="#a84f3a"/><path d="M0 172h400v53H0z" fill="#7a4a34"/><path d="M0 172h400v7H0z" fill="#5d3525"/>
+ <rect x="22" y="38" width="82" height="84" fill="#25355e" stroke="#fff" stroke-width="7"/><path d="M63 38v84M22 80h82" stroke="#fff" stroke-width="4"/><circle cx="84" cy="58" r="8" fill="#fff6cf"/>
+ <circle cx="180" cy="66" r="33" fill="#fff" stroke="#17131a" stroke-width="5"/>${[...Array(12)].map((_,i)=>`<path d="M180 38v${i%3?4:8}" stroke="#17131a" stroke-width="3" transform="rotate(${i*30} 180 66)"/>`).join('')}<path d="M180 66V50" stroke="#17131a" stroke-width="5" stroke-linecap="round" transform="rotate(${ha} 180 66)"/><path d="M180 66V42" stroke="#c8102e" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 180 66)"/>
+ <path d="M318 30l30 48h-14l28 44h-18l26 42H266l26-42h-18l28-44h-14z" fill="#0f6b57" stroke="#17131a" stroke-width="3"/><path d="M308 164h20v16h-20z" fill="#4c2c1d"/><path d="M318 16l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1z" fill="#ffd23f"/><g fill="#ffd23f"><circle cx="306" cy="92" r="5"/><circle cx="334" cy="112" r="5"/><circle cx="292" cy="148" r="5"/></g><g fill="#c8102e"><circle cx="326" cy="76" r="5"/><circle cx="302" cy="122" r="5"/><circle cx="342" cy="148" r="5"/></g>
+ <g transform="translate(212 136)">${gone?'<path d="M0 10h54v34H0z" fill="#17131a"/><path d="M0 24h54v22H0z" fill="#ffd23f" stroke="#17131a" stroke-width="3"/><path d="M0 10L-14-10l50-8 18 28" fill="#e0b21f" stroke="#17131a" stroke-width="3"/>':'<path d="M0 10h54v36H0z" fill="#ffd23f" stroke="#17131a" stroke-width="3"/><path d="M-3 2h60v11H-3z" fill="#e0b21f" stroke="#17131a" stroke-width="3"/><path d="M22 2h10v44H22z" fill="#c8102e"/>'}</g>${t>=14&&t<20?`<g transform="translate(${sx-20} ${104+(t<17?Math.sin(t*14)*3:0)}) scale(.82)">${santaG()}</g>`:''}${gone?'<g transform="translate(286 178) rotate(12)" stroke="#17131a" stroke-width="3"><path d="M4 14Q12-14 40-8l16 14-10 2 2 8z" fill="#c8102e"/><path d="M0 12h54v9H0z" fill="#fff"/><circle cx="58" cy="8" r="6" fill="#fff"/></g>':''}${w}
+ ${dark?`<path d="M0 0h400v225H0z" fill="#0b0910"/><g fill="#fff"><ellipse cx="${225+Math.sin(t*3)*12}" cy="150" rx="5" ry="7"/><ellipse cx="${249+Math.sin(t*3)*12}" cy="150" rx="5" ry="7"/></g>`:''}
+ <path d="M8 8h118v24H8z" fill="#000a"/><text x="15" y="26" fill="#fff" font-size="16" font-weight="900" font-family="inherit">監視器 ${hm(cam)}</text>`}
+function vidDraw(){const s=$('#scn');if(!s)return;s.innerHTML=scene();$('#seek').value=vt;$('#pl').textContent=vplay?'暫停':vt>=40?'重播':'播放'}
+let last=0;function vloop(n){if(!$('#scn')||!vplay)return;vt=Math.min(40,vt+Math.min(.1,(n-last)/1000)*1.1);last=n;if(vt>=40)vplay=false;vidDraw();requestAnimationFrame(vloop)}
+
+// ---------- 第二案 ----------
+let g=null,phase=0,lock=0,gmsg='';
+const newGo=()=>{g=BOARDS[S.go]?.rows.map(r=>[...r]);phase=0;lock=0};
+function goTap(x,y){if(lock)return;const b=BOARDS[S.go],nm=NAME(x,y),r=play(g,x,y,'B');
+ if(!r){gmsg='這裡不能下。';return draw()}
+ g=r.g;const win=()=>{gmsg='';lock=1;draw();const m=$('#m');m.className='msg ok';m.textContent=`答對了！這一手是 ${b.ans}`;setTimeout(()=>{S.go++;save();newGo();draw()},1900)};
+ const lose=t=>{gmsg=t;lock=1;draw();setTimeout(()=>{newGo();draw()},1900)};
+ if(S.go<2)return nm===b.ans?win():lose(S.go===0?(r.cap?`提了 ${r.cap} 顆，但還有更多的！`:'沒有提到子，再想想。'):(ataris(g)===1?'只叫吃到一塊，要同時兩塊。':'沒有叫吃到，再想想。'));
+ if(phase===1)return r.cap===3?win():lose('機會溜走了，再來一次。');
+ if(nm==='E4'){lock=1;gmsg='白棋把你的子吃掉了…';draw();setTimeout(()=>{g=play(g,4,4,'W').g;phase=1;lock=0;gmsg='白棋下 E5 提了一顆。換你反擊！';draw()},1200);return}
+ if(nm==='E5'){g=play(g,4,3,'W').g;return lose('白棋下 E4 連上，逃走了。')}
+ lose('白棋下 E4 就連起來了，再想想。')}
+
+// ---------- 地牢 ----------
+let mz=null,ml=0;
+const KEYI='<svg viewBox="0 0 40 40"><g fill="none" stroke="#17131a" stroke-width="9"><circle cx="14" cy="14" r="7"/><path d="M19 19l14 14M27 27l5-5"/></g><g fill="none" stroke="#ffd23f" stroke-width="4.5"><circle cx="14" cy="14" r="7"/><path d="M19 19l14 14M27 27l5-5"/></g></svg>';
+function mzDraw(txt){const f=$('#mz');if(!f||!mz)return;const M=MAPS[mz.l],n=M.m.length,u=100/n;const put=(id,x,y,h,c='')=>{let e=f.querySelector(`[data-a="${id}"]`);if(!e){e=document.createElement('div');e.dataset.a=id;e.className='act '+c;e.style.width=e.style.height=u+'%';e.innerHTML=h;f.append(e)}e.style.left=x*u+'%';e.style.top=y*u+'%';return e};
+ M.g.forEach((p,i)=>{const g=guard(p,mz.t);put('b'+i,g.sx,g.sy,'','beam')});
+ find(M,'K').forEach((k,i)=>put('k'+i,k[0],k[1],KEYI).hidden=mz.keys.includes(i));
+ find(M,'J').forEach(k=>put('j',k[0],k[1],mz.l?santa(1):'<svg viewBox="0 0 40 40"><path d="M6 38V14Q20-4 34 14v24z" fill="#94683a" stroke="#17131a" stroke-width="3"/><circle cx="27" cy="25" r="3" fill="#ffd23f"/></svg>'));
+ M.g.forEach((p,i)=>{const g=guard(p,mz.t);put('g'+i,g.x,g.y,rat())});put('me',mz.x,mz.y,cat('det'));
+ $('#m').textContent=txt||`鑰匙 ${mz.keys.length}／${find(M,'K').length}`}
+function mzGo(dx,dy){if(!mz||ml||!$('#mz'))return;const n=mmove(mz,dx,dy);if(n===mz)return;if(n.need)return mzDraw(mz.l?'牢房鎖著，鑰匙還沒集滿！':'門鎖著，鑰匙還沒集滿！');mz=n;
+ if(n.end<0){ml=1;mzDraw('被看守發現了！回到入口。');return setTimeout(()=>{mz={...mstart(n.l),keys:n.keys};ml=0;mzDraw()},1100)}
+ if(n.end>0){ml=1;mzDraw(n.l?'救到聖誕老公公了！':'門開了，往下一層！');return setTimeout(()=>{ml=0;mz=null;n.l?set({step:8,end:Date.now()}):set({mz:2})},1300)}mzDraw()}
+addEventListener('keydown',e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&$('#mz')&&$('#dlg').hidden){e.preventDefault();mzGo(...d)}});
+
+// ---------- 塔防 ----------
+let b=null,bt=0;
+function bstart(){b=newBattle(Math.min(3,S.lost));draw();bt=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(bloop)}
+function bloop(n){if(!b||!$('#fld'))return;let d=Math.min(.1,(n-bt)/1000);bt=n;while(d>0){step(b,Math.min(.05,d));d-=.05}bdraw();
+ if(b.over>0){b=null;return set({step:6})}if(b.over<0){S.lost++;save();b=null;return draw()}raf=requestAnimationFrame(bloop)}
+function bdraw(){const f=$('#fld'),ids={};for(const u of b.u){ids[u.id]=1;let e=f.querySelector(`[data-u="${u.id}"]`);if(!e){e=document.createElement('div');e.dataset.u=u.id;e.className='unit'+(u.side<0?' foe':'');if(u.k==='boss')e.style.cssText='width:92px;margin-left:-46px';e.style.zIndex=u.id%5;e.innerHTML='<div class="hp"><i></i></div>'+(u.k==='mouse'?rat():u.k==='boss'?rat(1):u.k==='hog'?hog:uSvg(u.k));f.append(e)}
+  e.style.left=u.x+'%';e.classList.toggle('hit',u.hit>0);e.querySelector('i').style.width=Math.max(0,u.hp/u.max*100)+'%'}
+ f.querySelectorAll('.unit').forEach(e=>ids[e.dataset.u]||e.remove());
+ $('#bm').textContent=Math.max(0,b.mine);$('#bf').textContent=Math.max(0,b.foe);$('#mon').textContent=`${Math.floor(b.money)} / ${cap(b)} 元`;
+ document.querySelectorAll('[data-un]').forEach(e=>{const k=e.dataset.un,p=UNITS[k],c=Math.max(0,b.cd[k]||0);e.disabled=b.money<p.cost||c>0;e.querySelector('u').style.height=c/p.cd*100+'%'});
+ $('#up').disabled=b.lv>=5||b.money<upCost(b);$('#up').textContent=b.lv>=5?'錢包滿級':`升級錢包 ${upCost(b)} 元`;$('#ball').disabled=b.ball<25;$('#ball').textContent=b.ball<25?`雪球砲 ${Math.ceil(25-b.ball)} 秒`:'發射雪球砲！';
+ for(const e of b.ev)$('#m').textContent=e==='boss'?'鼠老大出現了！快派紙箱喵擋住！':'雪球砲命中！';b.ev=[]}
+const castle=(c)=>`<svg viewBox="0 0 60 90" aria-hidden="true"><path d="M4 88V26h10v8h10v-8h12v8h10v-8h10v62z" fill="${c}" stroke="#17131a" stroke-width="3"/><path d="M22 88V66q8-12 16 0v22z" fill="#17131a"/><path d="M30 26V4l18 7-18 7" fill="#ffd23f" stroke="#17131a" stroke-width="3"/></svg>`;
+
+let sel='',ev='';
+const V=[
+()=>`<div class="wrap white"><h1>聖誕老公公被綁架了！</h1></div>${jail()}<div class="wrap"><div class="chat"><small>偷偷傳出的求救訊息</small><p>${esc(S.name)}，對不起，一直沒有回你訊息。</p><p>不是我忘了你，是我<b>被綁架了</b>！手機剛剛才從看守的老鼠那裡拿回來。</p><p>昨晚我去放你的三張禮物卷，客廳突然停電，醒來就在這裡了。</p><p>快去找喵喵偵探社，現場有五隻貓，有一隻說了謊…牠來了，我先躲</p></div><button class="go" id="sos" style="margin-top:16px">我去救你！</button></div>`,
+()=>box('<h2 class="white">第一案：停電的四分鐘</h2>',`<div class="card"><p>聖誕老公公來放禮物卷時，客廳突然停電。燈再亮，只剩下他的帽子。先看監視影片，可以拖動時間軸。</p><div class="vid"><svg id="scn" viewBox="0 0 400 225" role="img" aria-label="客廳監視影片"></svg><div class="bar"><button id="pl">播放</button><input id="seek" type="range" min="0" max="40" step="0.25" aria-label="影片時間"></div></div>
+ <h3>停電「真正」開始的時間是？</h3><p>別急著相信螢幕上的時間，${S.digital?'先打開證物檔案':'先讀紙本證物檔案'}。</p>${paperBtn()}<div class="row">${['9:10','9:20','9:30','9:40'].map(t=>`<button data-time="${t}">${t}</button>`).join('')}</div><p class="msg bad" id="m"></p>${hint('c1a',HINTS.c1a)}</div>`),
+()=>box('<h2 class="white">第一案：誰在說謊？</h2>',`<div class="card"><p>停電時間是 <b>9:20 到 9:24</b>。五隻貓的說法如下，和證物比對，找出說謊的那一隻。</p>${paperBtn()}${[['mochi','我整晚都在廚房顧餅乾，烤箱可以作證。'],['momo','我在線上下圍棋，那盤棋很緊張。'],['juzi','我 9:15 到 9:40 都在直播，一秒都沒離開鏡頭前！'],['grey','我在車庫修雪橇，根本不知道停電。'],['roll','停電？我那時出門去郵局寄聖誕卡了。']].map(a=>`<div class="say">${cat(a[0])}<p><b>${CATS[a[0]].n}</b>（${CATS[a[0]].job}）<br>「${a[1]}」</p></div>`).join('')}</div><div class="card"><h3>說謊的是誰？</h3>${who(Object.keys(CATS),sel)}<h3>哪一份證物拆穿了謊言？</h3><select id="ev" aria-label="關鍵證物"><option value="">選一份證物</option>${['廚房烤箱','線上圍棋','橘子頻道後台','車庫門鎖','郵局收據'].map((x,i)=>`<option value="${i}" ${ev===''+i?'selected':''}>${x}</option>`).join('')}</select><button class="go" id="accuse">提出指控</button><p class="msg bad" id="m"></p>${hint('c1b',HINTS.c1b)}</div>`),
+()=>reveal(0,'<p><b>橘子：</b>「好啦，我播預錄影片的時候溜去客廳，想拍一支禮物卷開箱。我只拿了一張，沒有綁架人！黑暗中我聽到鈴鐺聲，墨墨好像撿到了什麼…」</p>','juzi'),
+()=>{if(S.go<3){if(!g)newGo();const q=BOARDS[S.go];return box(`<h2 class="white">第二案：墨墨的棋盤密碼</h2>`,`<div class="card"><p>墨墨把第二張禮物卷鎖進棋盒。解開三道棋題，<b>把每題的答案座標抄下來</b>。</p><h3>第 ${S.go+1} 題，共 3 題：${q.t}</h3><p>${q.q}</p><div class="board"><span></span>${[...'ABCDEFG'].map(c=>`<span>${c}</span>`).join('')}${g.map((r,y)=>`<span>${y+1}</span>`+r.map((c,x)=>`<button data-x="${x}" data-y="${y}" aria-label="${NAME(x,y)}${c==='B'?' 黑子':c==='W'?' 白子':''}">${c==='.'?'':`<i class="${c}"></i>`}</button>`).join('')).join('')}</div><p class="msg" id="m" role="status">${gmsg}</p>${hint('g'+S.go,q.h)}</div>`)}
+ return box('<h2 class="white">第二案：打開棋盒</h2>',`<div class="card"><p>三個座標都到手了：<b>第 1 題 → 第 2 題 → 第 3 題</b>。用${S.digital?'下面':'紙本'}的「文字棋盤」把座標換成字，就是密碼。</p><p>座標忘了？<button id="regoo">重解棋題</button></p>${S.digital?`<div><table>${['ABCDEFG',...GRID].map((r,y)=>`<tr><td>${y||''}</td>${[...r].map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:''}<label for="pw">三個字的密碼</label><input id="pw" autocomplete="off" maxlength="6"><button class="go" id="open">打開棋盒</button><p class="msg bad" id="m"></p>${hint('c2',HINTS.c2)}</div>`)},
+()=>S.sub?box('<h2 class="white">第三案：進攻老鼠堡壘</h2>',b?`<div class="card" style="padding:10px"><div class="field" id="fld"><div class="base" style="left:4px"><p id="bm"></p>${castle('#0f6b57')}</div><div class="base" style="right:4px"><p id="bf"></p>${castle('#8a7a86')}</div></div><p style="text-align:center"><b id="mon"></b></p><div class="units">${Object.entries(UNITS).map(([k,p])=>`<button data-un="${k}">${uSvg(k)}${p.n}<br>${p.cost} 元<u></u></button>`).join('')}</div><div class="row"><button id="up"></button><button id="ball"></button></div><p class="msg" id="m" role="status">點貓咪派牠出戰</p></div>`:`<div class="card">${S.lost?'<h3>基地被攻破了，再來一次！</h3><p>這次錢會累積得快一點。先派紙箱喵擋住，後面放飛魚喵，別忘了升級錢包。</p>':'<p>聖誕老公公就在鼠老大的堡壘裡！派出偵探社的貓咪部隊，攻破它！</p>'}<div class="units">${Object.entries(UNITS).map(([k,p])=>`<div style="text-align:center;font-size:14px">${uSvg(k)}<b>${p.n}</b><br>${p.tip}</div>`).join('')}</div><button class="go" id="fight">${S.lost?'再次出擊':'出擊'}</button></div>`):reveal(1,'<p><b>墨墨：</b>「被你解開了，好棋。這張是我在門口撿到的，本來想等棋下完再還。聖誕老公公？我看到<b>一串老鼠腳印</b>拖著紅色毛線，一路通往牠們的堡壘。」</p>','momo'),
+()=>box('<h2 class="white">第三案：最後的保險箱</h2>',`<div class="card"><div class="hero">${rat(1)}</div><p><b>鼠老大：</b>「別打了！我只是收錢看守，主謀另有其人，線索鎖在保險箱裡。密碼是<b>第二張卷的偵探碼，減掉第一張卷的偵探碼</b>。」</p><h3>保險箱密碼</h3><input id="safe" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="保險箱密碼" placeholder="三位數"><button class="go" id="unl">轉動密碼鎖</button><p class="msg bad" id="m"></p>${hint('c3a',HINTS.c3a)}</div>`),
+()=>box('<h2 class="white">第三案：真正的主謀</h2>',`<div class="card"><p>保險箱裡有一張字條：「四個嫌犯之中，有一個是綁架主謀。他們的話，<b>只有一句是真的</b>。」</p>${[['mochi','是灰灰做的。'],['grey','不是我做的。'],['roll','是麻糬做的。'],['rat','不是花捲做的。']].map(a=>`<div class="say">${a[0]==='rat'?rat(1):cat(a[0])}<p><b>${a[0]==='rat'?'鼠老大':CATS[a[0]].n}</b><br>「${a[1]}」</p></div>`).join('')}</div><div class="card"><h3>主謀是誰？</h3>${who(['mochi','grey','roll','rat'],sel)}<button class="go" id="final">宣布真相</button><p class="msg bad" id="m"></p>${hint('c3b',HINTS.c3b)}</div>`),
+()=>{const m=Math.max(1,Math.round((S.end-S.start)/6e4)),r=S.hints<=2?'傳奇名偵探':S.hints<=6?'王牌偵探':'正式偵探';return reveal(2,`<p><b>聖誕老公公：</b>「${esc(S.name)}，謝謝你來救我！沒回你訊息，讓你失望了，對不起。你的訊息我每一則都有看到。花捲也跟我道歉了，明年我會帶牠一起送禮。聖誕快樂！」</p>`,'santa')+box('',`<div class="card" style="margin-top:0;text-align:center"><p>${esc(S.name)} 的偵探等級</p><h1>${r}</h1><p>辦案 ${m} 分鐘，用了 ${S.hints} 個提示</p><p><b>三張禮物卷集滿，可以去兌換禮物了！</b></p></div><div class="line" style="margin:16px -16px 0">${Object.keys(CATS).map(k=>`<figure>${cat(k)}</figure>`).join('')}</div>`)},
+()=>`<div class="wrap white"><h1>找出綁匪</h1><p>停電四分鐘，聖誕老公公和三張禮物卷一起消失。五隻貓都說跟自己無關。</p></div><div class="line">${Object.keys(CATS).map(k=>`<figure>${cat(k)}<figcaption>${CATS[k].n}</figcaption></figure>`).join('')}</div><div class="wrap"><div class="card"><p><b>${esc(S.name)} 偵探</b>，破解三個案子，查出聖誕老公公被關在哪裡，把他救出來。途中找回的禮物卷，可以兌換禮物。</p><p>${S.digital?'準備好紙和筆。':'準備好紙本證物檔案、紙和筆。'}卡住了可以要提示，但會影響最後的偵探等級。</p><button class="go" id="begin">接下案件</button></div></div>`,
+()=>{if(!S.mz)return box('<h2 class="white">最後行動：地牢救援</h2>',`<div class="card"><div class="hero">${cat('roll')}</div><p><b>花捲：</b>「對不起！我每年都想跟聖誕老公公一起送禮，就請鼠老大把他『請』來。沒想到老鼠們真的把他綁起來，還關進地牢，我也打不開…」</p><p>潛入兩層地牢，把聖誕老公公救出來！</p><p><b>你走一步，看守也走一步。</b>黃色格子是手電筒照到的地方，別被照到。集滿鑰匙，再走到牢房。被抓到會回到入口，鑰匙不會掉。</p><button class="go" id="sneak">潛入地牢</button></div>`);
+ const l=S.mz-1,M=MAPS[l],n=M.m.length;if(!mz||mz.l!==l)mz=mstart(l);return box(`<h2 class="white">地牢${M.t}</h2>`,`<div class="card" style="padding:12px"><div class="maze" id="mz" style="grid-template-columns:repeat(${n},1fr)">${M.m.map((r,y)=>[...r].map((c,x)=>`<b class="${c==='#'?'w':M.g.some(p=>p.some(q=>q[0]===x&&q[1]===y))?'p':''}"></b>`).join('')).join('')}</div><p class="msg" id="m" role="status" style="text-align:center"></p><div class="pad"><i></i><button data-m="0,-1" aria-label="上">↑</button><i></i><button data-m="-1,0" aria-label="左">←</button><button data-m="0,0" style="font-size:16px">等待</button><button data-m="1,0" aria-label="右">→</button><i></i><button data-m="0,1" aria-label="下">↓</button><i></i></div>${hint('mz',HINTS.mz)}</div>`)}
+];
+const PROG=[0,0,0,1,1,2,2,2,4,0,3];
+function draw(){app.innerHTML=V[S.step]();$('#steps').innerHTML=[0,1,2,3].map(i=>`<i class="${PROG[S.step]>i?'on':''}"></i>`).join('');vidDraw();mzDraw();if(b&&$('#fld'))bdraw()}
+setInterval(()=>{$('#clock').textContent=S.start?Math.floor(((S.end||Date.now())-S.start)/6e4)+' 分':''},1000);
+const bad=t=>{const m=$('#m');m.textContent='';setTimeout(()=>m.textContent=t,60)};
+const num=s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).trim();
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.hint){shown[d.hint]=(shown[d.hint]||0)+1;S.hints++;save();const k={};app.querySelectorAll('input[id]').forEach(i=>k[i.id]=i.value);const y=scrollY;draw();for(const i in k)if($('#'+i))$('#'+i).value=k[i];vidDraw();scrollTo(0,y);return}
+ if('paper'in d)return dlg(`<h2>證物檔案</h2>${PAPER.map(p=>`<div class="paper">${p}</div>`).join('')}<button class="go" id="x">回到案件</button>`);
+ if(d.time)return d.time==='9:20'?(vplay=false,sel='',ev='',set({step:2})):bad(d.time==='9:30'?'這是監視器顯示的時間，它準嗎？':'不對，再看一次影片。');
+ if(d.who){sel=d.who;app.querySelectorAll('[data-who]').forEach(x=>x.classList.toggle('sel',x===t));return}
+ if(d.x)return goTap(+d.x,+d.y);
+ if(d.m)return mzGo(...d.m.split(',').map(Number));
+ if(d.un)return spawn(b,d.un);
+ if(d.vc){const i=+d.vc;return num($('#vc').value)===['527','914'][i]?(i?set({sub:1}):(gmsg='',g=null,set({step:4,go:0}))):bad('偵探碼不對，看看卷上印的三位數。')}
+ switch(t.id){
+ case'sos':return set({step:9});case'sneak':mz=null;return set({mz:1});
+ case'begin':vt=0;return set({step:1,start:Date.now(),end:0,hints:0,lost:0,go:0,sub:0,mz:0});
+ case'pl':if(vt>=40)vt=0;vplay=!vplay;last=performance.now();vidDraw();if(vplay)requestAnimationFrame(vloop);return;
+ case'accuse':if(!sel||!ev)return bad('先選一隻貓，再選一份證物。');if(sel!=='juzi')return bad(CATS[sel].n+'有不在場證明，指控不成立。');return ev==='2'?set({step:3}):bad('懷疑得有道理，但這份證物證明不了。');
+ case'regoo':g=null;gmsg='';return set({go:0});
+ case'open':return $('#pw').value.replace(/\s/g,'')==='魚罐頭'?set({step:5,sub:0}):bad('棋盒沒有打開。檢查座標的欄和列。');
+ case'fight':return bstart();
+ case'up':return upgrade(b);case'ball':return fireBall(b);
+ case'unl':return num($('#safe').value)==='387'?(sel='',set({step:7})):bad('鎖沒有動。再算一次。');
+ case'final':if(!sel)return bad('先選一個嫌犯。');return sel==='roll'?set({step:10,mz:0}):bad('如果是這一位，真話就不只一句了。')}});
+app.addEventListener('input',e=>{if(e.target.id==='seek'){vplay=false;vt=+e.target.value;vidDraw()}if(e.target.id==='ev')ev=e.target.value});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=range])')&&!e.isComposing)e.target.parentNode.querySelector('.go').click()});
+// ---------- 家長設定 ----------
+const dlg=h=>{$('#dlgc').innerHTML=h;$('#dlg').hidden=false;$('#dlg').scrollTop=0},shut=()=>$('#dlg').hidden=true;
+$('#gear').onclick=()=>dlg('<h2>家長設定</h2><label for="pin">家長密碼</label><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off"><p class="msg bad" id="pm"></p><button class="go" id="pinok">進入</button><button id="x">回到遊戲</button>');
+const panel=()=>dlg(`<h2>家長設定</h2><p>三個線索已經寫進遊戲，任何瀏覽器都看得到。在這裡改的內容只有這個瀏覽器有效，清空就會恢復原本的線索。</p>${[0,1,2].map(i=>`<label for="l${i}">禮物卷${'一二三'[i]}的線索</label><input id="l${i}" maxlength="60" placeholder="例如：客廳書櫃的圍棋書裡" value="${esc(S.loc[i])}">`).join('')}<label for="nm">偵探名字</label><input id="nm" maxlength="12" value="${esc(S.name)}"><label for="dg">紙本證物</label><select id="dg"><option value="0">已經印出來</option><option value="1" ${S.digital?'selected':''}>沒有印，顯示在畫面上</option></select><button class="go" id="sv">儲存</button><h3>跳到任一關（試玩用）</h3><div class="row">${[['第一案',1],['第二案',4],['塔防',5],['保險箱',6],['地牢',10],['結局',8]].map(a=>`<button data-j="${a[1]}">${a[0]}</button>`).join('')}</div><button id="rs">重新開始遊戲（保留位置設定）</button><details><summary>解答</summary><p>第一案：9:20，橘子，橘子頻道後台<br>第二案：E3、C5、E4，密碼「魚罐頭」<br>偵探碼：卷一 527，卷二 914<br>第三案：打贏塔防，保險箱 387，主謀花捲</p></details><button id="x">關閉</button>`);
+const keep=()=>{S.loc=[0,1,2].map(i=>$('#l'+i).value.trim()||LOC[i]);S.name=$('#nm').value.trim()||'小';S.digital=$('#dg').value==='1';save()};
+$('#dlg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='x')return shut();
+ if(t.id==='pinok'){if(num($('#pin').value)==='3721')panel();else $('#pm').textContent='密碼不對';return}
+ if(t.id==='sv'){keep();shut();return draw()}
+ if(t.dataset.j){keep();b=null;g=null;gmsg='';sel='';const j=+t.dataset.j;shut();return set({step:j,sub:j===5?1:0,mz:0,go:0,start:S.start||Date.now(),end:j===8?Date.now():0})}
+ if(t.id==='rs'){keep();b=null;g=null;gmsg='';vt=0;sel='';ev='';shut();set({step:0,start:0,end:0,hints:0,lost:0,go:0,sub:0,mz:0});$('#clock').textContent=''}});
+const boot=d=>{try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}if(d&&d.loc)Object.assign(S,d);S.loc=LOC.map((x,i)=>S.loc[i]||x);draw()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
